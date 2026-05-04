@@ -1,0 +1,11 @@
+[project]
+name = "nchc-llm-workshop-2026"
+version = "2026.1"
+requires-python = ">=3.11,<3.14"
+description = "NCHC LLM Workshop 2026 — NeMo Agent Toolkit tutorials"
+dependencies = [
+    "nvidia-nat[langchain]>=1.6",   # nat CLI + core toolkit + LangChain plugin
+    "wikipedia",                     # Tutorial 02: wiki_search tool loader
+    "jupyterlab>=4",                 # notebook interface
+    "ipykernel",                     # connects the venv to Jupyter
+]

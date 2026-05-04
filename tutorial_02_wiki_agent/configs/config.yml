@@ -1,0 +1,37 @@
+# Tutorial 02: Wikipedia Research Agent
+#
+# Demonstrates the ReAct (Reasoning + Acting) agent pattern.
+# The agent searches Wikipedia to answer factual questions.
+#
+# Prerequisites:
+#   pip install aiqtoolkit-langchain   # provides the wiki_search tool
+#   pip install wikipedia             # Wikipedia loader dependency
+#
+# Run:
+#   nat run --config_file tutorial_02_wiki_agent/configs/config.yml \
+#           --input "What is NVIDIA and when was it founded?"
+
+# ── Tools (Functions) ────────────────────────────────────────────────────────
+functions:
+  wiki_search:
+    _type: wiki_search          # Searches Wikipedia (from aiqtoolkit-langchain)
+    max_results: 2              # Number of Wikipedia articles to retrieve
+
+
+# ── Language Models ──────────────────────────────────────────────────────────
+llms:
+  nemotron:
+    _type: nim
+    model_name: nvidia/nemotron-3-nano-30b-a3b
+    temperature: 1.0
+    max_tokens: 4096
+
+# ── Workflow ─────────────────────────────────────────────────────────────────
+# react_agent = Reason → Act → Observe → Repeat until done
+workflow:
+  _type: react_agent
+  llm_name: nemotron
+  tool_names:
+    - wiki_search
+  verbose: true
+  parse_agent_response_max_retries: 3   # Retry if the LLM format is slightly off

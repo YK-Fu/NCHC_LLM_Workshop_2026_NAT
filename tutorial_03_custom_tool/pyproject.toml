@@ -1,0 +1,17 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools >= 64"]
+
+[project]
+name = "temperature-converter"
+version = "1.0.0"
+dependencies = ["nvidia-nat>=1.6"]
+requires-python = ">=3.11,<3.14"
+description = "NCHC Workshop Tutorial 03 — Custom temperature converter tool"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# nat discovers tools via the nat.components entry point group.
+[project.entry-points.'nat.components']
+temperature_converter = "temperature_converter.register"

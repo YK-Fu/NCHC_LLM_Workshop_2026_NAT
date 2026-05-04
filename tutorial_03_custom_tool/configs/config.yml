@@ -1,0 +1,32 @@
+# Tutorial 03: Custom Tool Agent
+#
+# Uses one custom tool built in Python:
+#   - temperature_converter  (C / F / K)
+#
+# Prerequisites:
+#   uv sync   (installs the nchc_unit_converter package automatically)
+#
+# Run:
+#   nat run --config_file tutorial_03_custom_tool/configs/config.yml \
+#           --input "Convert 100 Celsius to Fahrenheit."
+
+# ── Tools (Functions) ────────────────────────────────────────────────────────
+functions:
+  convert_temperature:
+    _type: temperature_converter    # Registered in nchc_unit_converter/register.py
+
+# ── Language Models ──────────────────────────────────────────────────────────
+llms:
+  nemotron:
+    _type: nim
+    model_name: nvidia/nemotron-3-nano-30b-a3b
+    temperature: 0.0
+    max_tokens: 4096
+
+# ── Workflow ─────────────────────────────────────────────────────────────────
+workflow:
+  _type: tool_calling_agent
+  llm_name: nemotron
+  tool_names:
+    - convert_temperature
+  verbose: true
